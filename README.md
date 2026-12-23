@@ -52,16 +52,22 @@ at zero. For light over a lower layer, keep that transparent background and
 raise Additive Rendering. MapGyver discards RGB at zero alpha, so fully
 additive lit pixels retain one 8-bit step of coverage. Empty pixels stay clear.
 
-## Build and verify
+## Build from this repository
 
-Run from the repository root with the Golden author CLI on PATH. The desktop
-test uses a separate temporary profile and a fresh evidence directory.
+Use Node 26.5.0, a compatible built MapGyver host, and the
+[Golden extension author CLI](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-extension-tool) on PATH.
+
+```powershell
+MapGyver.exe --export-extension-sdk ../host-sdk
+golden_extension pack . --host ../host-sdk/sdk.json --out ../Slime-local.golden-extension
+```
+
+For the desktop check, run from the [MapGyver2 checkout](https://github.com/Golden-Geek/MapGyver2)
+with this repository at `extensions/slime`. Use a fresh evidence directory.
 
 ```powershell
 $env:MAPGYVER_TEST_BINARY = (Resolve-Path ./target/debug/MapGyver.exe).Path
-& $env:MAPGYVER_TEST_BINARY --export-extension-sdk ./host-sdk
-golden_extension pack extensions/slime --host ./host-sdk/sdk.json --out ./Slime-1.1.1.golden-extension
-node extensions/slime/tests/native.mjs ./Slime-1.1.1.golden-extension ./slime-evidence
+node extensions/slime/tests/native.mjs ./extensions/slime/dist/Slime-1.1.1.golden-extension ./slime-evidence
 ```
 
 The program reserves 24,000,000 bytes for agent state, 160 bytes for uniforms
