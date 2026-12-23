@@ -81,3 +81,9 @@ The previews are native MapGyver captures. The [package icon](assets/icon.png)
 was generated with the built-in image generation tool using this prompt.
 
 > Square icon for Slime, a mycelium simulation. A single bold filled organic glyph of icy periwinkle blue slime branching into five rounded lobes with a few round satellite spores. Luminous white core, liquid curves, deep midnight navy full-bleed background. Centered and legible at 32 px, 12% padding, no outlines, text, frame or mockup.
+
+## Releases
+
+Push a tag such as `v1.2.3` that matches the version declared by the extension. CI packs and validates one installable archive, then publishes it on the tagged [GitHub release](https://github.com/Golden-Geek/Slime/releases).
+
+In MapGyver's Extension Manager, choose **Install from Git URL** and enter `https://github.com/Golden-Geek/Slime`. The manager checks for newer stable releases and lets you review an update before enabling it.
